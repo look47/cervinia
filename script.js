@@ -238,7 +238,7 @@ function confirmBooking() {
             : "Please enter your first name, last name, and phone number.");
         return;
     }
-    if (!/^[+]?[\\d\\s\\-()]{8,20}$/.test(fPhone)) {
+    if (!/^[+]?[\d\s\-()]{8,20}$/.test(fPhone)) {
         alert(currentLang === "it" ? "Inserisci un numero di telefono valido." : "Please enter a valid phone number.");
         return;
     }
