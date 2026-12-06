@@ -220,40 +220,54 @@ function shiftMonth(d) { offset += d; renderCalendar(); }
 function confirmBooking() {
     const fName = document.getElementById("fName").value.trim();
     const fSurname = document.getElementById("fSurname").value.trim();
-    const fEmail = document.getElementById("fEmail").value.trim();
     const fPhone = document.getElementById("fPhone").value.trim();
-    
+
+    if (!availabilityLoaded) {
+        alert(currentLang === "it"
+            ? "Il calendario non è aggiornato. Riprova tra poco."
+            : "The calendar hasn't updated yet. Please try again shortly.");
+        return;
+    }
     if (!checkIn || !checkOut) {
-        alert(currentLang === 'it' ? "Seleziona le date del soggiorno" : "Please select your stay dates");
+        alert(currentLang === "it" ? "Seleziona le date del soggiorno" : "Please select your stay dates");
         return;
     }
-    
-    if (!fName || !fSurname || !fEmail || !fPhone) {
-        alert(currentLang === 'it' ? "Compila tutti i campi obbligatori" : "Please fill all required fields");
+    if (!fName || !fSurname || !fPhone) {
+        alert(currentLang === "it"
+            ? "Inserisci nome, cognome e numero di telefono."
+            : "Please enter your first name, last name, and phone number.");
         return;
     }
-    
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(fEmail)) {
-        alert(currentLang === 'it' ? "Inserisci un'email valida" : "Please enter a valid email");
+    if (!/^[+]?[\\d\\s\\-()]{8,20}$/.test(fPhone)) {
+        alert(currentLang === "it" ? "Inserisci un numero di telefono valido." : "Please enter a valid phone number.");
         return;
     }
-    
-    const phoneRegex = /^[+]?[\d\s\-()]{8,20}$/;
-    if (!phoneRegex.test(fPhone)) {
-        alert(currentLang === 'it' ? "Inserisci un numero di telefono valido" : "Please enter a valid phone number");
-        return;
-    }
-    
-    const btn = document.getElementById("mainConfirmBtn");
-    btn.disabled = true;
-    btn.textContent = currentLang === 'it' ? "ELABORAZIONE..." : "PROCESSING...";
-    
-    setTimeout(() => {
-        alert(currentLang === 'it' ? "Grazie! La tua richiesta è stata registrata. Ti contatteremo presto per confermare." : "Thank you! Your request has been registered. We will contact you soon to confirm.");
-        btn.disabled = false;
-        btn.textContent = currentLang === 'it' ? "CONFERMA E PRENOTA" : "CONFIRM AND BOOK";
-    }, 1500);
+
+    const locale = currentLang === "it" ? "it-IT" : "en-GB";
+    const formatDate = value => new Date(value + "T12:00:00").toLocaleDateString(locale);
+    const message = currentLang === "it"
+        ? `Ciao, vorrei chiedere la disponibilità per il Rododendro Ski Home a Cervinia.
+
+Check-in: ${formatDate(checkIn)}
+Check-out: ${formatDate(checkOut)}
+Ospiti: ${ad} adulti e ${ch} bambini
+Nome: ${fName} ${fSurname}
+Telefono: ${fPhone}
+
+Potete confermarmi disponibilità e prezzo? Grazie.`
+        : `Hello, I'd like to ask about availability at Rododendro Ski Home in Cervinia.
+
+Check-in: ${formatDate(checkIn)}
+Check-out: ${formatDate(checkOut)}
+Guests: ${ad} adults and ${ch} children
+Name: ${fName} ${fSurname}
+Phone: ${fPhone}
+
+Could you confirm availability and the price? Thank you.`;
+
+    const whatsappUrl = "https://wa.me/393479612836?text=" + encodeURIComponent(message);
+    const whatsappWindow = window.open(whatsappUrl, "_blank");
+    if (!whatsappWindow) window.location.href = whatsappUrl;
 }
 
 document.addEventListener('DOMContentLoaded', () => { setLanguage(currentLang); syncBookedDates(); });
