@@ -79,8 +79,10 @@ function parseItalianDate(s) {
 }
 
 function setLanguage(l) {
-    currentLang = l; localStorage.setItem('cervinia_lang', l);
+    currentLang = l; localStorage.setItem('cervinia_lang', l); document.documentElement.lang = l;
+    document.querySelectorAll('.month-shift').forEach((button, index) => button.setAttribute('aria-label', l === 'it' ? (index === 0 ? 'Mese precedente' : 'Mese successivo') : (index === 0 ? 'Previous month' : 'Next month')));
     document.querySelectorAll('.lang-txt').forEach(el => el.innerText = el.getAttribute(`data-${l}`));
+    document.querySelectorAll('[data-placeholder-it]').forEach(el => { el.placeholder = el.getAttribute(`data-placeholder-${l}`); });
     const itF = document.getElementById('lang-it'), enF = document.getElementById('lang-en');
     if(itF && enF) { itF.classList.toggle('active', l === 'it'); enF.classList.toggle('active', l === 'en'); }
     renderReviews(); renderCalendar(); updatePrice();
