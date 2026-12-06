@@ -25,8 +25,8 @@
             <span class="nav-logo-sub">Cervinia Ski Home</span>
         </a>
         <div class="nav-menu">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="recap.html" class="nav-link active nav-cta">Prenota</a>
+            <a href="index.html" class="nav-link lang-txt" data-it="Casa" data-en="Home">Casa</a>
+            <a href="recap.html" class="nav-link active nav-cta lang-txt" data-it="Prenota" data-en="Book">Prenota</a>
         </div>
         <div class="nav-lang">
             <span id="lang-it" onclick="setLanguage('it')">🇮🇹</span>
@@ -42,14 +42,14 @@
             <!-- LOGO IN FILIGRANA (Sfondo della box) -->
             <img src="sfondo_nero.webp" class="card-bg-logo">
 
-            <h1 style="text-align:center; color:var(--accent); margin-bottom:30px; font-weight:800; position:relative; z-index:1;">RESERVATION</h1>
+            <h1 class="lang-txt" data-it="RICHIEDI DISPONIBILITÀ" data-en="CHECK AVAILABILITY" style="text-align:center; color:var(--accent); margin-bottom:30px; font-weight:800; position:relative; z-index:1;">RICHIEDI DISPONIBILITÀ</h1>
             
             <div class="recap-main-grid">
                 <!-- SINISTRA: CALENDARIO -->
                 <div class="cal-section">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                        <button onclick="shiftMonth(-1)" style="background:none; border:none; color:var(--accent); cursor:pointer; font-size:20px; padding:5px;">❮</button>
-                        <button onclick="shiftMonth(1)" style="background:none; border:none; color:var(--accent); cursor:pointer; font-size:20px; padding:5px;">❯</button>
+                        <button onclick="shiftMonth(-1)" aria-label="Previous month" class="month-shift">❮</button>
+                        <button onclick="shiftMonth(1)" aria-label="Next month" class="month-shift">❯</button>
                     </div>
                     <!-- Il calendario viene iniettato qui dallo script -->
                     <div id="calendar-render" style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;"></div>
@@ -75,7 +75,7 @@
                 <aside>
                     <div class="skier-ctrl">
                         <i class="fas fa-skier" style="color:var(--accent); font-size:24px;"></i>
-                        <div style="font-size:10px; margin:5px 0; font-weight:800;">ADULTI</div>
+                        <div class="guest-label lang-txt" data-it="ADULTI" data-en="ADULTS">ADULTI</div>
                         <div style="display:flex; justify-content:center; align-items:center; gap:15px;">
                             <button onclick="setGuests('ad', -1)" style="background:none; border:none; color:white; cursor:pointer; font-size:18px;">-</button>
                             <b id="valAd" style="font-size:20px;">2</b>
@@ -84,31 +84,31 @@
                     </div>
                     <div class="skier-ctrl">
                         <i class="fas fa-skier" style="color:var(--accent); font-size:18px;"></i>
-                        <div style="font-size:10px; margin:5px 0; font-weight:800;">BAMBINI</div>
+                        <div class="guest-label lang-txt" data-it="BAMBINI" data-en="CHILDREN">BAMBINI</div>
                         <div style="display:flex; justify-content:center; align-items:center; gap:15px;">
                             <button onclick="setGuests('ch', -1)" style="background:none; border:none; color:white; cursor:pointer; font-size:18px;">-</button>
                             <b id="valCh" style="font-size:20px;">0</b>
                             <button onclick="setGuests('ch', 1)" style="background:none; border:none; color:white; cursor:pointer; font-size:18px;">+</button>
                         </div>
                     </div>
-                    <div style="font-size:10px; text-align:center; opacity:0.5; margin-top:10px;">Max 6 ospiti totali</div>
+                    <div class="max-guests lang-txt" data-it="Massimo 6 ospiti" data-en="Maximum 6 guests">Massimo 6 ospiti</div>
                 </aside>
             </div>
 
             <!-- DATI OSPITE -->
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-top:30px; position:relative; z-index:1;">
-                <input type="text" id="fName" class="input-f-recap" placeholder="Nome" required>
-                <input type="text" id="fSurname" class="input-f-recap" placeholder="Cognome" required>
-                <input type="email" id="fEmail" class="input-f-recap" placeholder="Email" required>
-                <input type="tel" id="fPhone" class="input-f-recap" placeholder="Telefono" required>
+                <input type="text" id="fName" class="input-f-recap" placeholder="Nome" data-placeholder-it="Nome" data-placeholder-en="First name" required>
+                <input type="text" id="fSurname" class="input-f-recap" placeholder="Cognome" data-placeholder-it="Cognome" data-placeholder-en="Last name" required>
+                <input type="email" id="fEmail" class="input-f-recap" placeholder="Email" data-placeholder-it="Email" data-placeholder-en="Email" required>
+                <input type="tel" id="fPhone" class="input-f-recap" placeholder="Telefono" data-placeholder-it="Telefono" data-placeholder-en="Phone" required>
             </div>
 
             <!-- PREZZO E TASTO INVIO -->
             <div style="text-align:center; margin-top:30px; border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; position:relative; z-index:1;">
                 <div id="oldPrice" style="text-decoration:line-through; opacity:0.4; font-size:18px;"></div>
                 <div id="totalPrice" style="font-size:48px; color:var(--accent); font-weight:800;">...</div>
-                <div style="font-size:14px; opacity:0.7;">Acconto richiesto (30%): <b id="depositTxt">0€</b></div>
-                <button id="mainConfirmBtn" onclick="confirmBooking()" style="width:100%; background:var(--accent); color:black; border:none; padding:20px; border-radius:15px; font-weight:800; cursor:pointer; margin-top:20px; font-size:18px;">CONFERMA E PRENOTA</button>
+                <div style="font-size:14px; opacity:0.7;"><span class="lang-txt" data-it="Acconto richiesto (30%):" data-en="Deposit required (30%):">Acconto richiesto (30%):</span> <b id="depositTxt">0€</b></div>
+                <button id="mainConfirmBtn" onclick="confirmBooking()" style="width:100%; background:var(--accent); color:black; border:none; padding:20px; border-radius:15px; font-weight:800; cursor:pointer; margin-top:20px; font-size:18px;" class="lang-txt" data-it="CONFERMA E PRENOTA" data-en="CONFIRM AND BOOK">CONFERMA E PRENOTA</button>
             </div>
         </div>
     </div>

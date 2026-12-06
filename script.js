@@ -3,25 +3,6 @@ let currentLang = localStorage.getItem('cervinia_lang') || 'it';
 let bookedDates = [];
 const photos = ['foto1.webp', 'foto2.webp', 'foto3.webp', 'foto4.webp', 'foto5.webp', 'foto6.webp', 'foto7.webp', 'bagno.jpg', 'cameretta.jpg', 'photo_2025-01-21_19-57-44.jpg', 'pista.jpg'];
 
-const reviewsData = [
-    { date: "Gennaio 2024", it: "Posizione da sogno, esci di casa con gli sci ai piedi. Casa caldissima e moderna, ideale dopo una giornata sulla neve. Host gentilissimi.", en: "Dream location, ski-out directly from the door. Very warm and modern house." },
-    { date: "Febbraio 2024", it: "Ristrutturazione incredibile. Il garage privato a Cervinia è un vero lusso. Pulizia impeccabile e accoglienza cordiale.", en: "Incredible renovation. Private garage is a luxury." },
-    { date: "Marzo 2024", it: "Vista Cervino pazzesca. Tutto perfetto per la nostra famiglia. La casa è dotata di ogni comfort e il riscaldamento è eccellente.", en: "Amazing Matterhorn view. Everything was perfect." },
-    { date: "Dicembre 2024", it: "Il miglior ski-in ski-out mai provato. Host disponibili e premurosi. La casa profumava di pulito al nostro arrivo.", en: "The best ski-in ski-out experience ever." },
-    { date: "Gennaio 2025", it: "Appartamento moderno e funzionale. Gli host ci hanno accolto come amici. Posizione imbattibile sulla Pista 16.", en: "Modern and functional. Unbeatable location." },
-    { date: "Febbraio 2025", it: "Vacanza indimenticabile. Casa silenziosa, calda e vicinissima a tutto. Host cordiali e precisi nelle indicazioni.", en: "Unforgettable holiday. Quiet and warm house." }
-];
-
-function renderReviews() {
-    const container = document.getElementById("reviews-grid");
-    if(!container) return;
-    container.innerHTML = "";
-    reviewsData.forEach(r => {
-        let stars = '<i class="fas fa-snowflake snowflake-gold"></i>'.repeat(5);
-        container.innerHTML += `<div class="rev-card"><div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span>${stars}</span><span style="font-size:11px; opacity:0.5;">${r.date}</span></div><div style="font-size:14px; font-style:italic;">"${currentLang==='it'?r.it:r.en}"</div></div>`;
-    });
-}
-
 function renderCalendar() {
     const container = document.getElementById("calendar-render");
     if(!container) return;
@@ -79,11 +60,13 @@ function parseItalianDate(s) {
 }
 
 function setLanguage(l) {
-    currentLang = l; localStorage.setItem('cervinia_lang', l);
+    currentLang = l; localStorage.setItem('cervinia_lang', l); document.documentElement.lang = l;
+    document.querySelectorAll('.month-shift').forEach((button, index) => button.setAttribute('aria-label', l === 'it' ? (index === 0 ? 'Mese precedente' : 'Mese successivo') : (index === 0 ? 'Previous month' : 'Next month')));
     document.querySelectorAll('.lang-txt').forEach(el => el.innerText = el.getAttribute(`data-${l}`));
+    document.querySelectorAll('[data-placeholder-it]').forEach(el => { el.placeholder = el.getAttribute(`data-placeholder-${l}`); });
     const itF = document.getElementById('lang-it'), enF = document.getElementById('lang-en');
     if(itF && enF) { itF.classList.toggle('active', l === 'it'); enF.classList.toggle('active', l === 'en'); }
-    renderReviews(); renderCalendar(); updatePrice();
+    renderCalendar(); updatePrice();
 }
 
 function setGuests(t, v) {
