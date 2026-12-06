@@ -153,7 +153,18 @@ function handleDate(d, isB) {
             : "Dates can't be selected until the calendar updates.";
         return;
     }
-    if(isB) return; if(!checkIn || (checkIn && checkOut)) { checkIn = d; checkOut = null; } else if (d < checkIn) { checkIn = d; } else { checkOut = d; } renderCalendar(); updatePrice(); }
+    if (isB) return;
+    if (!checkIn || checkOut) {
+        checkIn = d;
+        checkOut = null;
+    } else if (d < checkIn) {
+        checkIn = d;
+    } else {
+        checkOut = d;
+    }
+    renderCalendar();
+    updatePrice();
+}
 
 function updatePrice() {
     const pNew = document.getElementById("totalPrice"); if(!pNew || !checkIn || !checkOut) return;
