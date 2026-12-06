@@ -337,7 +337,7 @@ body {
 }
 
 /* A more personal, photo-led layout with the booking flow sized for touch. */
-:root { --accent: #c4d2ec; --accent-dark: #647a9f; --slate: #172433; --snow: #f7f5ef; --bg-card: #fff; --bg-overlay: #f7f5ef; }
+:root { --accent: #526b91; --accent-dark: #455d7c; --slate: #172433; --snow: #f7f5ef; --bg-card: #fff; --bg-overlay: #f7f5ef; }
 body { background: #f7f5ef; color: #23313d; font-family: 'Outfit', sans-serif; }
 .main-wrapper { background: #f7f5ef; color: #23313d; padding-top: 70px; padding-bottom: 56px; }
 .main-nav { background: rgba(247,245,239,.96); border-bottom: 1px solid #e6e1d7; box-shadow: 0 2px 12px rgba(24,36,51,.08); }
