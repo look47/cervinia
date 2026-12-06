@@ -3,10 +3,6 @@ let currentLang = localStorage.getItem('cervinia_lang') || 'it';
 let bookedDates = [];
 const photos = ['foto1.webp', 'foto2.webp', 'foto3.webp', 'foto4.webp', 'foto5.webp', 'foto6.webp', 'foto7.webp', 'bagno.jpg', 'cameretta.jpg', 'photo_2025-01-21_19-57-44.jpg', 'pista.jpg'];
 
-</span><span style="font-size:11px; opacity:0.5;">${r.date}</span></div><div style="font-size:14px; font-style:italic;">"${currentLang==='it'?r.it:r.en}"</div></div>`;
-    });
-}
-
 function renderCalendar() {
     const container = document.getElementById("calendar-render");
     if(!container) return;
