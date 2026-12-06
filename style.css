@@ -391,6 +391,8 @@ body { background: #f7f5ef; color: #23313d; font-family: 'Outfit', sans-serif; }
 .month-shift { min-width: 44px; min-height: 44px; border: 0; border-radius: 6px; background: #edf0f2; color: #263c50; font-size: 20px; cursor: pointer; }
 .guest-label { font-size: 11px; margin: 5px 0; font-weight: 800; }
 .max-guests { margin-top: 10px; text-align: center; color: #68757c; font-size: 12px; }
+.calendar-status { min-height: 1.5em; margin: 12px 0 0; color: #526b91; font-size: 13px; }
+#calendar-render.sync-error .cal-day { cursor: not-allowed; filter: grayscale(.8); opacity: .42; }
 @media (max-width: 700px) {
   .main-wrapper { padding-top: 60px; padding-bottom: 94px; }
   .nav-container { height: 60px; min-height: 60px; gap: 8px; padding: 0 12px; }
