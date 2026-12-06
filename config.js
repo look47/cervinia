@@ -1,6 +1,6 @@
 const APP_CONFIG = {
-    // Link aggiornato fornito dall'utente
-    googleSheetUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTdggamylvF2ppk6wdHX4tkPKF97eJRSL04x-mgT_dppkwqYJbfHp3gdgtgJFbfqeyb2xa17nDTISGZ/pub?gid=0&single=true&output=csv",
+    // CSV pubblico della scheda recap sito (solo date)
+    googleSheetUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSpD5qP7GCu4Gc5kSygFxcVFDzwELlnZjGynvvkNJeW4gVPScMT08xxxSRwjSC9cLSaW9xZmK2cFuEi/pub?gid=1250803372&single=true&output=csv",
 
     // EmailJS (da configurare nel tuo account)
     emailjs: {
