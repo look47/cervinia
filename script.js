@@ -131,6 +131,10 @@ function setLanguage(l) {
     document.querySelectorAll('.month-shift').forEach((button, index) => button.setAttribute('aria-label', l === 'it' ? (index === 0 ? 'Mese precedente' : 'Mese successivo') : (index === 0 ? 'Previous month' : 'Next month')));
     document.querySelectorAll('.lang-txt').forEach(el => el.innerText = el.getAttribute(`data-${l}`));
     document.querySelectorAll('[data-placeholder-it]').forEach(el => { el.placeholder = el.getAttribute(`data-placeholder-${l}`); });
+    const calendarStatus = document.getElementById("calendar-status");
+    if (calendarStatus && !availabilityLoaded) calendarStatus.textContent = l === "it"
+        ? "Calendario non aggiornato: controlla il link CSV pubblicato del foglio."
+        : "Calendar not updated: check the sheet's published CSV link.";
     const itF = document.getElementById('lang-it'), enF = document.getElementById('lang-en');
     if(itF && enF) { itF.classList.toggle('active', l === 'it'); enF.classList.toggle('active', l === 'en'); }
     renderCalendar(); updatePrice();
