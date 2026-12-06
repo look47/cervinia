@@ -176,7 +176,7 @@ function updatePrice() {
     const nights = Math.ceil((new Date(checkOut) - new Date(checkIn)) / (1000*60*60*24));
     let daily = (new Date(checkIn).getMonth() >= 10 || new Date(checkIn).getMonth() <= 3) ? APP_CONFIG.prices.winter : APP_CONFIG.prices.standard;
     let total = nights * daily * (APP_CONFIG.markup[ad] || 1) * (1 + (ch * APP_CONFIG.childExtra));
-    pNew.innerText = total.toFixed(0) + "€";
+    pNew.innerText = total.toFixed(0) + "€"; const depositTxt = document.getElementById("depositTxt"); if (depositTxt) depositTxt.innerText = Math.round(total * 0.3).toFixed(0) + "€";
     document.getElementById("oldPrice").innerText = (total * APP_CONFIG.marketingMultiplier).toFixed(0) + "€";
 }
 
@@ -244,13 +244,16 @@ function confirmBooking() {
     }
 
     const locale = currentLang === "it" ? "it-IT" : "en-GB";
-    const formatDate = value => new Date(value + "T12:00:00").toLocaleDateString(locale);
+    const formatDate = value => new Date(value + "T12:00:00").toLocaleDateString(locale); const nights = Math.ceil((new Date(checkOut) - new Date(checkIn)) / 86400000); const estimatedTotal = Number(document.getElementById("totalPrice").innerText.replace(/[^0-9]/g, "")); const estimatedDeposit = Math.round(estimatedTotal * 0.3); const formatMoney = amount => new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(amount);
     const message = currentLang === "it"
         ? `Ciao, vorrei chiedere la disponibilità per il Rododendro Ski Home a Cervinia.
 
 Check-in: ${formatDate(checkIn)}
-Check-out: ${formatDate(checkOut)}
+Check-out: ${formatDate(checkOut)} (${nights} notti)
 Ospiti: ${ad} adulti e ${ch} bambini
+Prezzo totale stimato: ${formatMoney(estimatedTotal)}
+Acconto 30% stimato: ${formatMoney(estimatedDeposit)}
+Disponibilità e importo finali da confermare.
 Nome: ${fName} ${fSurname}
 Telefono: ${fPhone}
 
@@ -258,8 +261,11 @@ Potete confermarmi disponibilità e prezzo? Grazie.`
         : `Hello, I'd like to ask about availability at Rododendro Ski Home in Cervinia.
 
 Check-in: ${formatDate(checkIn)}
-Check-out: ${formatDate(checkOut)}
+Check-out: ${formatDate(checkOut)} (${nights} nights)
 Guests: ${ad} adults and ${ch} children
+Estimated total: ${formatMoney(estimatedTotal)}
+Estimated 30% deposit: ${formatMoney(estimatedDeposit)}
+Availability and final price subject to confirmation.
 Name: ${fName} ${fSurname}
 Phone: ${fPhone}
 
