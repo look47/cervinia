@@ -110,10 +110,11 @@ function parseSheetDate(value) {
         year = Number(match[1]);
         month = Number(match[2]);
         day = Number(match[3]);
-    } else if ((match = text.match(/^(\d{1,2})[/. -](\d{1,2})[/. -](\d{4})$/))) {
+    } else if ((match = text.match(/^(\d{1,2})[/. -](\d{1,2})[/. -](\d{2}|\d{4})$/))) {
         day = Number(match[1]);
         month = Number(match[2]);
         year = Number(match[3]);
+        if (year < 100) year += 2000;
     } else if (/^\d{4,5}$/.test(text)) {
         const serial = Number(text);
         return new Date(1899, 11, 30 + serial, 12, 0, 0);
