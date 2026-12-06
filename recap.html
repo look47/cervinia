@@ -4,7 +4,7 @@
     <title>Prenota - Rododendro Ski-In Ski-Out | Cervinia</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Prenota il tuo soggiorno a Cervinia. Appartamento ski-in ski-out sulla Pista 16 con garage privato e 6 posti letto.">
+    <meta name="description" content="Prenota il tuo soggiorno a Cervinia. Appartamento ski-in ski-out sulla Pista 16 con parcheggio privato e 6 posti letto.">
     <meta name="keywords" content="Cervinia, prenotazione, ski-in ski-out, Pista 16, appartamento vacanze">
     <meta property="og:title" content="Prenota - Rododendro Ski-In Ski-Out">
     <meta property="og:description" content="Prenota il tuo soggiorno a Cervinia. Appartamento ski-in ski-out sulla Pista 16.">
@@ -100,7 +100,6 @@
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-top:30px; position:relative; z-index:1;">
                 <input type="text" id="fName" class="input-f-recap" placeholder="Nome" data-placeholder-it="Nome" data-placeholder-en="First name" required>
                 <input type="text" id="fSurname" class="input-f-recap" placeholder="Cognome" data-placeholder-it="Cognome" data-placeholder-en="Last name" required>
-                <input type="email" id="fEmail" class="input-f-recap" placeholder="Email" data-placeholder-it="Email" data-placeholder-en="Email" required>
                 <input type="tel" id="fPhone" class="input-f-recap" placeholder="Telefono" data-placeholder-it="Telefono" data-placeholder-en="Phone" required>
             </div>
 
@@ -109,7 +108,8 @@
                 <div id="oldPrice" style="text-decoration:line-through; opacity:0.4; font-size:18px;"></div>
                 <div id="totalPrice" style="font-size:48px; color:var(--accent); font-weight:800;">...</div>
                 <div style="font-size:14px; opacity:0.7;"><span class="lang-txt" data-it="Acconto richiesto (30%):" data-en="Deposit required (30%):">Acconto richiesto (30%):</span> <b id="depositTxt">0€</b></div>
-                <button id="mainConfirmBtn" onclick="confirmBooking()" style="width:100%; background:var(--accent); color:black; border:none; padding:20px; border-radius:15px; font-weight:800; cursor:pointer; margin-top:20px; font-size:18px;" class="lang-txt" data-it="CONFERMA E PRENOTA" data-en="CONFIRM AND BOOK">CONFERMA E PRENOTA</button>
+                <button id="mainConfirmBtn" onclick="confirmBooking()" style="width:100%; background:var(--accent); color:black; border:none; padding:20px; border-radius:15px; font-weight:800; cursor:pointer; margin-top:20px; font-size:18px;" class="lang-txt" data-it="INVIA RICHIESTA SU WHATSAPP" data-en="SEND REQUEST ON WHATSAPP">CONFERMA E PRENOTA</button>
+                <p class="lang-txt" data-it="Si aprirà WhatsApp con il messaggio pronto: controllalo e premi Invia." data-en="WhatsApp will open with your message ready. Review it and tap Send." style="font-size:13px; opacity:.75; margin:12px 0 0;"></p>
             </div>
         </div>
     </div>
