@@ -397,6 +397,7 @@ body { background: #f7f5ef; color: #23313d; font-family: 'Outfit', sans-serif; }
   .nav-logo-main { font-size: .9rem; letter-spacing: .08em; }
   .nav-logo-sub { font-size: .57rem; }
   .nav-menu { gap: 8px; }
+  .nav-menu .nav-link:first-child { display: none; }
   .nav-menu .nav-link:not(.nav-cta) { display: block; font-size: .72rem; white-space: nowrap; }
   .nav-cta { padding: 8px 10px; font-size: .72rem; }
   .nav-lang { gap: 0; }
