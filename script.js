@@ -1,12 +1,14 @@
 let offset = 0, checkIn = null, checkOut = null, ad = 2, ch = 0, currentIndex = 0;
 let currentLang = localStorage.getItem('cervinia_lang') || 'it';
 let bookedDates = [];
-const photos = ['foto1.webp', 'foto2.webp', 'foto3.webp', 'foto4.webp', 'foto5.webp', 'foto6.webp', 'foto7.webp', 'bagno.jpg', 'cameretta.jpg', 'photo_2025-01-21_19-57-44.jpg', 'pista.jpg'];
+let availabilityLoaded = false;
+const photos = ['foto1.webp', 'foto2.webp', 'foto3.webp', 'foto4.webp', 'foto5.webp', 'foto6.webp', 'bagno.jpg', 'cameretta.jpg', 'photo_2025-01-21_19-57-44.jpg', 'pista.jpg'];
 
 function renderCalendar() {
     const container = document.getElementById("calendar-render");
     if(!container) return;
     container.innerHTML = "";
+    container.classList.toggle("sync-error", !availabilityLoaded);
     const now = new Date();
     for(let m=0; m<2; m++) {
         const date = new Date(now.getFullYear(), now.getMonth() + offset + m, 1);
@@ -27,36 +29,101 @@ function renderCalendar() {
 }
 
 async function syncBookedDates() {
+    const status = document.getElementById("calendar-status");
+    availabilityLoaded = false;
+    bookedDates = [];
+    if (status) status.textContent = currentLang === "it" ? "Lettura disponibilità…" : "Loading availability…";
     renderCalendar();
+
     try {
-        const res = await fetch(APP_CONFIG.googleSheetUrl);
+        const res = await fetch(APP_CONFIG.googleSheetUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("CSV request failed: " + res.status);
         const csv = await res.text();
-        const rows = csv.split(/\r?\n/);
-        let blocked = [];
-        rows.forEach(row => {
-            const cols = row.split(',');
-            if (cols[0]?.includes('/')) {
-                const start = parseItalianDate(cols[0]), end = parseItalianDate(cols[1]);
-                let cur = new Date(start);
-                while (cur <= end) { 
-                    // Usa formato locale YYYY-MM-DD per evitare conversioni UTC
-                    const year = cur.getFullYear();
-                    const month = String(cur.getMonth() + 1).padStart(2, '0');
-                    const day = String(cur.getDate()).padStart(2, '0');
-                    blocked.push(`${year}-${month}-${day}`);
-                    cur.setDate(cur.getDate() + 1); 
-                }
+        if (!csv.trim() || /^\s*#(?:VALUE!|REF!|N\/A|NAME\?)/im.test(csv)) {
+            throw new Error("The published sheet is empty or contains a spreadsheet error");
+        }
+
+        const rows = csv.replace(/^\uFEFF/, "").trim().split(/\r?\n/).map(parseCsvRow);
+        const blocked = [];
+        for (const cols of rows.slice(1)) {
+            const start = parseSheetDate(cols[0] || "");
+            const end = parseSheetDate(cols[1] || "");
+            if (!start && !end) continue;
+            if (!start || !end || end < start) throw new Error("Invalid date range in published sheet");
+
+            const cursor = new Date(start);
+            while (cursor < end) {
+                const day = String(cursor.getDate()).padStart(2, "0");
+                const month = String(cursor.getMonth() + 1).padStart(2, "0");
+                blocked.push(cursor.getFullYear() + "-" + month + "-" + day);
+                cursor.setDate(cursor.getDate() + 1);
             }
-        });
+        }
+
         bookedDates = [...new Set(blocked)];
-        renderCalendar();
-    } catch (e) { console.log("Sync..."); }
+        availabilityLoaded = true;
+        if (status) status.textContent = currentLang === "it" ? "Disponibilità aggiornata dal foglio." : "Availability updated from the sheet.";
+    } catch (error) {
+        availabilityLoaded = false;
+        bookedDates = [];
+        console.error("Could not sync availability", error);
+        if (status) status.textContent = currentLang === "it"
+            ? "Calendario non aggiornato: controlla il link CSV pubblicato del foglio."
+            : "Calendar not updated: check the sheet's published CSV link.";
+    }
+    renderCalendar();
 }
 
-function parseItalianDate(s) { 
-    const p = s.replace(/"/g, '').split('/'); 
-    // Forza ora a mezzogiorno locale per evitare problemi di fusi orario
-    return new Date(p[2], p[1] - 1, p[0], 12, 0, 0); 
+function parseCsvRow(row) {
+    const cells = [];
+    let cell = "";
+    let quoted = false;
+    for (let i = 0; i < row.length; i++) {
+        const char = row[i];
+        if (char === '"') {
+            if (quoted && row[i + 1] === '"') {
+                cell += '"';
+                i++;
+            } else {
+                quoted = !quoted;
+            }
+        } else if (char === "," && !quoted) {
+            cells.push(cell.trim());
+            cell = "";
+        } else {
+            cell += char;
+        }
+    }
+    cells.push(cell.trim());
+    return cells;
+}
+
+function parseSheetDate(value) {
+    const text = value.replace(/^"|"$/g, "").trim();
+    if (!text || /^#(?:VALUE!|REF!|N\/A|NAME\?)/i.test(text)) return null;
+
+    let year;
+    let month;
+    let day;
+    let match = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (match) {
+        year = Number(match[1]);
+        month = Number(match[2]);
+        day = Number(match[3]);
+    } else if ((match = text.match(/^(\d{1,2})[/. -](\d{1,2})[/. -](\d{4})$/))) {
+        day = Number(match[1]);
+        month = Number(match[2]);
+        year = Number(match[3]);
+    } else if (/^\d{4,5}$/.test(text)) {
+        const serial = Number(text);
+        return new Date(1899, 11, 30 + serial, 12, 0, 0);
+    } else {
+        return null;
+    }
+
+    const date = new Date(year, month - 1, day, 12, 0, 0);
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+    return date;
 }
 
 function setLanguage(l) {
@@ -64,6 +131,10 @@ function setLanguage(l) {
     document.querySelectorAll('.month-shift').forEach((button, index) => button.setAttribute('aria-label', l === 'it' ? (index === 0 ? 'Mese precedente' : 'Mese successivo') : (index === 0 ? 'Previous month' : 'Next month')));
     document.querySelectorAll('.lang-txt').forEach(el => el.innerText = el.getAttribute(`data-${l}`));
     document.querySelectorAll('[data-placeholder-it]').forEach(el => { el.placeholder = el.getAttribute(`data-placeholder-${l}`); });
+    const calendarStatus = document.getElementById("calendar-status");
+    if (calendarStatus && !availabilityLoaded) calendarStatus.textContent = l === "it"
+        ? "Calendario non aggiornato: controlla il link CSV pubblicato del foglio."
+        : "Calendar not updated: check the sheet's published CSV link.";
     const itF = document.getElementById('lang-it'), enF = document.getElementById('lang-en');
     if(itF && enF) { itF.classList.toggle('active', l === 'it'); enF.classList.toggle('active', l === 'en'); }
     renderCalendar(); updatePrice();
@@ -78,7 +149,26 @@ function setGuests(t, v) {
     updatePrice();
 }
 
-function handleDate(d, isB) { if(isB) return; if(!checkIn || (checkIn && checkOut)) { checkIn = d; checkOut = null; } else if (d < checkIn) { checkIn = d; } else { checkOut = d; } renderCalendar(); updatePrice(); }
+function handleDate(d, isB) {
+    if (!availabilityLoaded) {
+        const status = document.getElementById("calendar-status");
+        if (status) status.textContent = currentLang === "it"
+            ? "Date non selezionabili finché il calendario non si aggiorna."
+            : "Dates can't be selected until the calendar updates.";
+        return;
+    }
+    if (isB) return;
+    if (!checkIn || checkOut) {
+        checkIn = d;
+        checkOut = null;
+    } else if (d < checkIn) {
+        checkIn = d;
+    } else {
+        checkOut = d;
+    }
+    renderCalendar();
+    updatePrice();
+}
 
 function updatePrice() {
     const pNew = document.getElementById("totalPrice"); if(!pNew || !checkIn || !checkOut) return;
