@@ -26,29 +26,29 @@
             <span class="nav-logo-sub">Cervinia Ski Home</span>
         </a>
         <div class="nav-menu">
-            <a href="index.html" class="nav-link active">Home</a>
-            <a href="#recensioni" class="nav-link">Recensioni</a>
-            <a href="recap.html" class="nav-link nav-cta">Prenota</a>
+            <a href="index.html" class="nav-link active lang-txt" data-it="Casa" data-en="Home">Casa</a>
+            <a href="#appartamento" class="nav-link lang-txt" data-it="L’appartamento" data-en="The apartment">L’appartamento</a>
+            <a href="recap.html" class="nav-link nav-cta lang-txt" data-it="Verifica date" data-en="Check dates">Verifica date</a>
         </div>
         <div class="nav-lang">
-            <span id="lang-it" onclick="setLanguage('it')">🇮🇹</span>
-            <span id="lang-en" onclick="setLanguage('en')">🇬🇧</span>
+            <button type="button" id="lang-it" onclick="setLanguage('it')" aria-label="Italiano">IT</button>
+            <button type="button" id="lang-en" onclick="setLanguage('en')" aria-label="English">EN</button>
         </div>
     </div>
 </nav>
 
 <div class="social-stack">
-    <a href="https://www.instagram.com/cervinia_ski_house/" class="social-link ig" target="_blank" rel="noopener noreferrer">
-        <i class="fab fa-instagram"></i>
+    <a href="https://www.instagram.com/cervinia_ski_house/" class="social-link ig" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <i class="fab fa-instagram"></i><span>Instagram</span>
     </a>
     <a href="https://wa.me/393479612836" class="social-link wa" target="_blank" rel="noopener noreferrer">
-        <i class="fab fa-whatsapp"></i>
+        <i class="fab fa-whatsapp"></i><span>WhatsApp</span>
     </a>
     <a href="mailto:airpulizie@gmail.com" class="social-link mail">
-        <i class="far fa-envelope"></i>
+        <i class="far fa-envelope"></i><span class="lang-txt" data-it="Email" data-en="Email">Email</span>
     </a>
     <a href="https://www.google.com/maps/search/?api=1&query=Rododendro+Ski+In+Ski+Out+Cervinia" class="social-link maps" target="_blank" rel="noopener noreferrer">
-        <i class="fas fa-map-marker-alt"></i>
+        <i class="fas fa-map-marker-alt"></i><span>Maps</span>
     </a>
 </div>
 
@@ -58,15 +58,19 @@
 <!-- ... (Lingue e Social uguali) ... -->
 
 <header class="site-header">
-    <h1>RODODENDRO SKI-IN SKI-OUT</h1>
-    <img src="sfondo_nero.webp" class="header-logo-inline">
+    <div class="hero-copy">
+        <p class="eyebrow lang-txt" data-it="BREUIL-CERVINIA · VALLE D’AOSTA" data-en="BREUIL-CERVINIA · AOSTA VALLEY">BREUIL-CERVINIA · VALLE D’AOSTA</p>
+        <h1 class="lang-txt" data-it="Una casa in montagna. La pista, appena fuori." data-en="A mountain home. The slope, just outside.">Una casa in montagna. La pista, appena fuori.</h1>
+        <p class="hero-sub lang-txt" data-it="Sei posti letto, garage privato e accesso diretto alla Pista 16." data-en="Sleeps six, private garage and direct access to Slope 16.">Sei posti letto, garage privato e accesso diretto alla Pista 16.</p>
+        <a class="hero-book lang-txt" href="recap.html" data-it="Guarda le date disponibili" data-en="See available dates">Guarda le date disponibili</a>
+    </div>
 </header>
 
 <!-- ... (Resto della pagina uguale) ... -->
     
     
     <div class="container">
-        <div class="booking-grid">
+        <div class="booking-grid" id="appartamento">
             <div class="visual-section">
                 <div class="top-gallery">
                     <div class="main-img" onclick="openLightbox(0)"><img class="gallery-photo" src="foto1.webp" alt="Soggiorno dell’appartamento a Cervinia" tabindex="0" role="button" aria-label="Apri foto: soggiorno"></div>
@@ -88,16 +92,15 @@
             </div>
 
             <aside class="material-card">
-                <div style="margin-bottom:10px;">
-                    <i class="fas fa-snowflake snowflake-gold"></i><i class="fas fa-snowflake snowflake-gold"></i><i class="fas fa-snowflake snowflake-gold"></i><i class="fas fa-snowflake snowflake-gold"></i><i class="fas fa-snowflake snowflake-gold"></i>
-                </div>
-                <h2>Rododendro Ski-In Ski-Out</h2>
-                <p class="lang-txt" data-it="Direttamente sulla Pista 16. Recentemente ristrutturato con finiture moderne, garage privato e 6 posti letto." data-en="Directly on Slope 16. Recently renovated with modern finishes, private garage, and 6 beds.">Direttamente sulla Pista 16...</p>
-                <a href="recap.html" style="display:block; background:var(--accent); color:black; text-align:center; padding:15px; border-radius:10px; font-weight:800; text-decoration:none; margin-top:20px;">VERIFICA DISPONIBILITÀ</a>
+                <p class="eyebrow lang-txt" data-it="IL RODODENDRO · CERVINIA" data-en="RODODENDRO · CERVINIA">IL RODODENDRO · CERVINIA</p>
+                <h2 class="lang-txt" data-it="La montagna, senza complicazioni." data-en="The mountains, made easy.">La montagna, senza complicazioni.</h2>
+                <p class="lang-txt" data-it="Direttamente sulla Pista 16. L’appartamento ospita fino a sei persone e dispone di garage privato. Apri le foto e guarda gli spazi così come sono." data-en="Directly on Slope 16. The apartment sleeps up to six and includes a private garage. Browse the photos to see the place as it is.">Direttamente sulla Pista 16. L’appartamento ospita fino a sei persone e dispone di garage privato. Apri le foto e guarda gli spazi così come sono.</p>
+                <ul class="facts-list"><li class="lang-txt" data-it="Accesso alla Pista 16" data-en="Access to Slope 16">Accesso alla Pista 16</li><li class="lang-txt" data-it="Fino a 6 ospiti" data-en="Up to 6 guests">Fino a 6 ospiti</li><li class="lang-txt" data-it="Garage privato" data-en="Private garage">Garage privato</li></ul>
+                <a href="recap.html" class="booking-contact lang-txt" data-it="Controlla date e prezzi" data-en="Check dates and rates">Controlla date e prezzi</a>
             </aside>
         </div>
 
-        <section id="recensioni" style="margin-top: 50px;">
+        <section id="recensioni" style="margin-top: 50px;" hidden>
             <h3 class="lang-txt" data-it="Cosa dicono i nostri ospiti" data-en="Guest Reviews">Recensioni</h3>
             <div id="reviews-grid" class="reviews-container"></div>
         </section>
@@ -115,3 +118,4 @@
 <script src="script.js"></script>
 </body>
 </html>
+
