@@ -1,7 +1,7 @@
 let offset = 0, checkIn = null, checkOut = null, ad = 2, ch = 0, currentIndex = 0;
 let currentLang = localStorage.getItem('cervinia_lang') || 'it';
 let bookedDates = [];
-const photos = ['foto1.webp', 'foto2.webp', 'foto3.webp', 'foto4.webp', 'foto5.webp', 'foto6.webp', 'foto7.webp'];
+const photos = ['foto1.webp', 'foto2.webp', 'foto3.webp', 'foto4.webp', 'foto5.webp', 'foto6.webp', 'foto7.webp', 'bagno.jpg', 'cameretta.jpg', 'photo_2025-01-21_19-57-44.jpg', 'pista.jpg'];
 
 const reviewsData = [
     { date: "Gennaio 2024", it: "Posizione da sogno, esci di casa con gli sci ai piedi. Casa caldissima e moderna, ideale dopo una giornata sulla neve. Host gentilissimi.", en: "Dream location, ski-out directly from the door. Very warm and modern house." },
@@ -130,6 +130,10 @@ function prevPhoto() {
 }
 
 document.addEventListener('keydown', (e) => {
+    if (e.target.matches('.gallery-photo') && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        e.target.click();
+    }
     const lightbox = document.getElementById("lightbox");
     if (lightbox.style.display === "flex") {
         if (e.key === "Escape") closeLightbox();

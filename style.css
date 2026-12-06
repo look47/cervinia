@@ -211,7 +211,9 @@ body {
 }
 
 .side-imgs { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
-.thumb-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; height: 100px; }
+.thumb-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; height: auto; margin-top: 12px; }
+.thumb-row img { aspect-ratio: 1.5; height: auto; }
+.gallery-photo:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 .recap-main-grid { display: grid; grid-template-columns: 1fr 240px; gap: 15px; margin-top: 15px; }
 
@@ -225,12 +227,22 @@ body {
     padding: 15px; border-radius: 12px; color: white; margin-bottom: 10px;
 }
 
+.booking-note { margin: 18px 0 0; font-size: 13px; opacity: 0.8; }
+.booking-guest-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin-top: 28px; }
+.booking-guest-fields label { display: grid; gap: 6px; font-size: 13px; }
+.booking-guest-fields .input-f-recap { margin: 0; }
+.booking-contact { display: block; width: 100%; margin-top: 16px; padding: 16px; border: 0; border-radius: 12px; background: var(--accent); color: #15202d; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+.booking-contact:hover { filter: brightness(1.08); }
+.booking-contact:disabled { opacity: 0.65; cursor: wait; }
+.booking-secondary { display: inline-block; margin-top: 14px; color: var(--snow); font-size: 14px; }
+.booking-status { min-height: 1.5em; margin: 10px 0 0; font-size: 14px; }
+
 /* --- CALENDARIO --- */
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
 .cal-day { 
     padding: 14px 0; text-align: center; border-radius: 8px; 
     cursor: pointer; background: #27ae60; font-weight: 600; 
-    font-size: 13px; color: var(--snow); 
+    font-size: 13px; color: var(--snow); border: 0; font-family: inherit;
     transition: all 0.2s ease;
 }
 .cal-day:hover:not(.booked) {
@@ -238,6 +250,7 @@ body {
     transform: scale(1.05);
 }
 .cal-day.booked { background: #c0392b; opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+.cal-day.past { background: #526170; opacity: 0.45; cursor: not-allowed; }
 .cal-day.selected { background: var(--accent) !important; color: var(--slate); font-weight: 700; }
 .cal-day.range { background: rgba(139, 157, 195, 0.35); }
 
@@ -305,10 +318,20 @@ body {
     .site-header h1 { font-size: 1.3rem; letter-spacing: 2px; }
     .header-logo-inline { width: 60px; }
     .top-gallery { height: 250px; }
-    .thumb-row { height: 80px; }
+    .thumb-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .recap-main-grid { grid-template-columns: 1fr; }
+    .booking-guest-fields { grid-template-columns: 1fr; }
     .social-stack { bottom: 80px; right: 15px; }
     .social-link { width: 40px; height: 40px; font-size: 18px; }
-    .nav-menu { display: none; }
-    .nav-logo { font-size: 1rem; }
+    .nav-menu { display: flex; gap: 8px; }
+    .nav-menu .nav-link:not(.nav-cta) { display: none; }
+    .nav-cta { padding: 7px 10px; font-size: 0.75rem; white-space: nowrap; }
+    .nav-logo-main { font-size: 1rem; letter-spacing: 1px; }
+    .nav-logo-sub { font-size: 0.6rem; }
+    #calendar-render { grid-template-columns: 1fr !important; }
+    #calendar-render > div:nth-child(2) { display: none; }
+    .cal-day { padding: 10px 0; }
+    .container { padding: 12px; }
+    .material-card { padding: 18px; }
+    #totalPrice { font-size: 36px !important; }
 }
