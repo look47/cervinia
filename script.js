@@ -2,7 +2,7 @@ let offset = 0, checkIn = null, checkOut = null, ad = 2, ch = 0, currentIndex = 
 let currentLang = localStorage.getItem('cervinia_lang') || 'it';
 let bookedDates = [];
 let availabilityLoaded = false;
-const photos = ['foto1.webp', 'foto2.webp', 'foto3.webp', 'foto4.webp', 'foto5.webp', 'foto6.webp', 'bagno.jpg', 'cameretta.jpg', 'photo_2025-01-21_19-57-44.jpg', 'pista.jpg'];
+const photos = ['foto1.webp', 'foto2.webp', 'foto3.webp', 'foto4.webp', 'foto5.webp', 'foto6.webp', 'bagno.jpg', 'cameretta.jpg', 'photo_2025-01-21_19-57-44.jpg', 'pista.jpg', 'photo_2025-09-24_15-02-38.jpg', 'photo_2026-01-11_21-59-52.jpg', 'photo_2026-12-06_09-36-25.jpg'];
 
 function renderCalendar() {
     const container = document.getElementById("calendar-render");
